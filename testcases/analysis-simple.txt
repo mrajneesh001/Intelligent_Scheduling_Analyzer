@@ -1,0 +1,8 @@
+ANALYSIS
+1,3
+50
+3
+A,0,5
+B,10,4
+C,20,3
+avgTurnaroundTime:0.25,avgResponseTime:0.25,fairness:0.25,throughput:0.25

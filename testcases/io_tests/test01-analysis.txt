@@ -1,0 +1,9 @@
+ANALYSIS
+1,2-1,2-2,2-4,3,4,5,6,7,8
+60
+4
+A,0,10,3:2,7:3
+B,2,8,2:2,5:1
+C,5,6,4:2
+D,8,12,3:3,8:2
+avgTurnaroundTime:0.3,avgResponseTime:0.3,fairness:0.2,throughput:0.2
