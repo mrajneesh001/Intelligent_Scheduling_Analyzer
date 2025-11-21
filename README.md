@@ -24,13 +24,22 @@ A comprehensive implementation of 8 CPU scheduling algorithms with full I/O burs
 
 ### Using Makefile
 ```bash
-make
+make all
 ```
+This compiles `main.cpp` using C++14 standard with the `src` directory in the include path and produces an executable named `main`.
 
 ### Using g++ directly
 ```bash
 g++ -std=c++14 -Isrc main.cpp -o main
 ```
+
+**Compilation Flags Explained:**
+- `-std=c++14`: Use C++14 standard features
+- `-Isrc`: Add `src` directory to include search path for header files
+- `main.cpp`: Source file to compile (includes all headers)
+- `-o main`: Name the output executable as `main`
+
+**Note:** The project uses header-only implementation. Only `main.cpp` needs to be compiled as it includes all necessary headers (`Algorithm.h`, `recommendation_engine.h`, etc.).
 
 ### Mode Types
 - `trace` - Display execution timeline
@@ -63,8 +72,15 @@ Weights must sum to 1.0
 ## Usage
 
 ### Running with Input File
+
+**On Linux/macOS:**
 ```bash
 ./main < testcases/io_tests/test01-trace.txt > output.txt
+```
+
+**On Windows PowerShell:**
+```powershell
+Get-Content testcases\io_tests\test01-trace.txt | .\main > output.txt
 ```
 
 ## Metrics Calculated
@@ -96,26 +112,27 @@ Weights must sum to 1.0
 ## Project Structure
 
 ```
-├── main.cpp                    # Entry point and mode dispatcher
-├── recommendation_engine.cpp   # Algorithm ranking and recommendation system
-├── parser.h                    # Input file parser
+├── main.cpp                       # Entry point and mode dispatcher
+├── recommendation_engine.h        # Algorithm ranking and recommendation system (header-only)
+├── parser.h                       # Input file parser (header-only)
+├── makefile                       # Build configuration
+├── README.md                      # Project documentation
 ├── src/
-│   ├── Algorithm.h             # Base class with common utilities
-│   ├── Algorithms.h            # Header aggregator
-│   ├── FCFSAlgorithm.h         # First-Come-First-Served
-│   ├── RRAlgorithm.h           # Round Robin
-│   ├── SPNAlgorithm.h          # Shortest Process Next
-│   ├── SRTAlgorithm.h          # Shortest Remaining Time
-│   ├── HRRNAlgorithm.h         # Highest Response Ratio Next
-│   ├── FB1Algorithm.h          # Feedback (quantum=1)
-│   ├── FB2iAlgorithm.h         # Feedback (quantum=2^i)
-│   └── AgingAlgorithm.h        # Aging with priority
+│   ├── Algorithm.h                # Base class with common utilities
+│   ├── Algorithms.h               # Header aggregator for all algorithms
+│   ├── FCFSAlgorithm.h            # First-Come-First-Served
+│   ├── RRAlgorithm.h              # Round Robin
+│   ├── SPNAlgorithm.h             # Shortest Process Next
+│   ├── SRTAlgorithm.h             # Shortest Remaining Time
+│   ├── HRRNAlgorithm.h            # Highest Response Ratio Next
+│   ├── FB1Algorithm.h             # Feedback (quantum=1)
+│   ├── FB2iAlgorithm.h            # Feedback (quantum=2^i)
+│   └── AgingAlgorithm.h           # Aging with priority
 └── testcases/
-    ├── 01a-input.txt - 12a-input.txt
-    └── io_tests/
-        ├── test01-test10 (trace/stats/analysis)  # I/O test cases
-        └── test01-test10 (output files)          # Generated outputs
+     
 ```
+
+**Note:** This project uses a **header-only architecture**. All algorithm implementations are in `.h` files, making the codebase modular and easy to compile with a single command.
 
 ## Implementation Details
 

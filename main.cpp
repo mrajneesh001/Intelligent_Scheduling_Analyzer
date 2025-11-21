@@ -1,6 +1,6 @@
 #include "src/Algorithms.h"
 #include "parser.h"
-#include "recommendation_engine.cpp"
+#include "recommendation_engine.h"
 
 int main() {
     parse();
@@ -107,12 +107,4 @@ int main() {
     }
 
     return 0;
-}
-
-// Added a placeholder definition for updateContextSwitches
-void updateContextSwitches(int processIndex, int previousProcess) {
-    // Placeholder implementation
-    if (processIndex != previousProcess) {
-        // Increment context switches or perform necessary actions
-    }
 }
