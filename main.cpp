@@ -1,7 +1,5 @@
 #include "src/Algorithms.h"
 #include "parser.h"
-#include "src/FB2iAlgorithm.h"
-#include "src/AgingAlgorithm.h"
 #include "recommendation_engine.cpp"
 
 int main() {
