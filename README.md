@@ -157,6 +157,6 @@ Get-Content testcases\io_tests\test01-trace.txt | .\main > output.txt
 - **SPN**: Non-preemptive, selects shortest job when CPU is free
 - **SRT**: Preemptive version of SPN, checks for shorter jobs every time unit
 - **HRRN**: Non-preemptive, uses response ratio = (waiting + service) / service
-- **FB-1**: Multi-level feedback with quantum=1, priority降低 after quantum expires
+- **FB-1**: Multi-level feedback with quantum=1, priority after quantum expires
 - **FB-2i**: Multi-level feedback with exponentially increasing quantum (1, 2, 4, 8...)
 - **Aging**: Priority-based with aging to prevent starvation
